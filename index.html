@@ -1,121 +1,275 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Binam Robotics Learning</title>
+    <title>Binam · Robótica Moderna</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f9f7f4'/%3E%3Cg fill='none' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M10 4.5V26.5' stroke='%231a1a1a'/%3E%3Ccircle cx='16' cy='10' r='5.5' stroke='%238b7355'/%3E%3Ccircle cx='16' cy='21' r='5.5' stroke='%231a1a1a'/%3E%3C/g%3E%3Ccircle cx='16' cy='10' r='1.9' fill='%238b7355'/%3E%3C/svg%3E">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Lora:wght@500&display=swap');
-        body { font-family: 'Outfit', sans-serif; background-color: #f9f7f4; color: #1a1a1a; margin: 0; padding: 40px; }
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Lora:wght@500&display=swap');
+        :root {
+            --bg: #f9f7f4;
+            --ink: #1a1a1a;
+            --accent: #8b7355;
+            --muted: #6b6259;
+            --soft: #b0a898;
+            --line: #e8e3db;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background-color: var(--bg); color: var(--ink); margin: 0; padding: 40px 24px; }
         .container { max-width: 850px; margin: 0 auto; }
-        header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; border-bottom: 1px solid #e8e3db; padding-bottom: 20px; }
-        h1 { font-family: 'Lora', serif; font-size: 2.5rem; margin: 0; }
-        h1 span { color: #8b7355; }
+
+        header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+        .brand { display: flex; align-items: center; gap: 16px; }
+        .logo { width: 54px; height: 54px; flex-shrink: 0; }
+        .logo .stem, .logo .bowl-b { stroke: var(--ink); }
+        .logo .bowl-a { stroke: var(--accent); }
+        .logo .eye { fill: var(--accent); }
+        .eyebrow { font-size: 0.8rem; color: #a0998e; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        h1 { font-family: 'Lora', serif; font-size: 2.5rem; margin: 0; line-height: 1.1; }
+        h1 span { color: var(--accent); }
+
+        .meta { display: flex; align-items: flex-end; gap: 24px; }
         .progress-box { text-align: right; }
-        .pct { font-size: 2.8rem; font-weight: 600; line-height: 1; color: #1a1a1a; }
+        .pct { font-size: 2.8rem; font-weight: 600; line-height: 1; color: var(--ink); }
+        .pct-label { color: var(--soft); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+        .lang { display: inline-flex; border: 1px solid #e0dbd2; background: white; border-radius: 25px; padding: 3px; }
+        .lang button { border: none; background: none; cursor: pointer; font-family: inherit; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; color: #a0998e; padding: 6px 12px; border-radius: 20px; transition: 0.25s; }
+        .lang button.active { background: var(--ink); color: white; }
+
         .tabs { display: flex; gap: 8px; margin-bottom: 30px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
-        .tab-btn { padding: 10px 22px; border-radius: 25px; border: 1px solid #e0dbd2; background: white; cursor: pointer; white-space: nowrap; transition: 0.3s; font-weight: 500; color: #7a7068; }
-        .tab-btn.active { background: #1a1a1a; color: white; border-color: #1a1a1a; }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn { padding: 10px 22px; border-radius: 25px; border: 1px solid #e0dbd2; background: white; cursor: pointer; white-space: nowrap; transition: 0.3s; font-family: inherit; font-weight: 500; color: #7a7068; }
+        .tab-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+
         .card { background: white; padding: 35px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #ede9e3; }
         .week-item { display: flex; align-items: flex-start; padding: 25px 0; border-bottom: 1px solid #f5f2ee; }
         .week-item:last-child { border-bottom: none; }
-        input[type="checkbox"] { width: 24px; height: 24px; cursor: pointer; accent-color: #8b7355; margin-top: 4px; border-radius: 6px; }
+        input[type="checkbox"] { width: 24px; height: 24px; cursor: pointer; accent-color: var(--accent); margin-top: 4px; border-radius: 6px; flex-shrink: 0; }
         .content { margin-left: 20px; flex: 1; }
-        .label { font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; color: #1a1a1a; }
-        .done-text { color: #b0a898; text-decoration: line-through; }
-        .routine { color: #6b6259; font-size: 0.95rem; margin: 8px 0 15px 0; line-height: 1.6; }
-        .links a { font-size: 0.85rem; color: #8b7355; text-decoration: none; margin-right: 20px; font-weight: 600; border-bottom: 1px solid transparent; transition: 0.2s; }
-        .links a:hover { border-bottom: 1px solid #8b7355; }
+        .label { font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+        .done-text { color: var(--soft); text-decoration: line-through; }
+        .routine { color: var(--muted); font-size: 0.95rem; margin: 8px 0 15px 0; line-height: 1.6; }
+        .links a { display: inline-block; font-size: 0.85rem; color: var(--accent); text-decoration: none; margin-right: 20px; font-weight: 600; border-bottom: 1px solid transparent; transition: 0.2s; }
+        .links a:hover { border-bottom: 1px solid var(--accent); }
+
+        @media (max-width: 640px) {
+            body { padding: 28px 18px; }
+            header { align-items: flex-start; }
+            h1 { font-size: 2rem; }
+            .logo { width: 44px; height: 44px; }
+            .pct { font-size: 2.2rem; }
+            .card { padding: 24px; }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <div>
-            <div style="font-size: 0.8rem; color: #a0998e; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px;">Binam Strategy</div>
-            <h1>Modern <span>Robotics</span></h1>
+        <div class="brand">
+            <!-- Marca Binam: la "B" construida con un eje (link) y dos nodos (joints) -->
+            <svg class="logo" viewBox="0 0 32 32" fill="none" role="img" aria-label="Binam">
+                <g stroke-width="2.2" stroke-linecap="round">
+                    <path class="stem" d="M10 4.5V26.5"/>
+                    <circle class="bowl-a" cx="16" cy="10" r="5.5"/>
+                    <circle class="bowl-b" cx="16" cy="21" r="5.5"/>
+                </g>
+                <circle class="eye" cx="16" cy="10" r="1.9"/>
+            </svg>
+            <div>
+                <div class="eyebrow" id="eyebrow"></div>
+                <h1 id="pageTitle"></h1>
+            </div>
         </div>
-        <div class="progress-box">
-            <div class="pct" id="progressPct">0%</div>
-            <div style="color: #b0a898; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Overall Mastery</div>
+        <div class="meta">
+            <div class="lang" id="langSwitch">
+                <button type="button" data-lang="es">ES</button>
+                <button type="button" data-lang="en">EN</button>
+            </div>
+            <div class="progress-box">
+                <div class="pct" id="progressPct">0%</div>
+                <div class="pct-label" id="pctLabel"></div>
+            </div>
         </div>
     </header>
 
-    <div class="tabs" id="tabBar">
-        <button class="tab-btn active" onclick="switchMonth('m1')">Month 1</button>
-        <button class="tab-btn" onclick="switchMonth('m2')">Month 2</button>
-        <button class="tab-btn" onclick="switchMonth('m3')">Month 3</button>
-        <button class="tab-btn" onclick="switchMonth('m4')">Month 4</button>
-        <button class="tab-btn" onclick="switchMonth('m5')">Month 5</button>
-    </div>
+    <div class="tabs" id="tabBar"></div>
 
     <div class="card" id="contentCard"></div>
 </div>
 
 <script>
+    const ui = {
+        eyebrow:  { es: "Estrategia Binam",   en: "Binam Strategy" },
+        title:    { es: '<span>Robótica</span> Moderna', en: 'Modern <span>Robotics</span>' },
+        mastery:  { es: "Dominio general",    en: "Overall Mastery" },
+        month:    { es: "Mes",                en: "Month" },
+        week:     { es: "Semana",             en: "Week" }
+    };
+
     const curriculum = [
-        { id: "m1", title: "Setup & First Robot", weeks: [
-            { id: "m1w1", label: "Dev Environment", routine: "Install Ubuntu 24.04 (VirtualBox or Dual Boot), VS Code, and Cursor AI. Get comfortable with the Linux terminal.", links: [{name: "Video: Ubuntu 24.04 Setup", url: "https://www.youtube.com/watch?v=Q-6pat1VSmE"}] },
-            { id: "m1w2", label: "Python for Robotics", routine: "Write scripts for sensor data and servo control. Focus on using AI to debug your first Python errors.", links: [{name: "Video: Python for Robotics 2026", url: "https://www.youtube.com/watch?v=De1y6heyLR4"}] },
-            { id: "m1w3", label: "ROS 2 — First Node", routine: "Install ROS 2 Jazzy. Run turtlesim and write your first publisher/subscriber node.", links: [{name: "Video: ROS 2 Basics Explained", url: "https://www.youtube.com/watch?v=0_3V4_LpM_U"}] },
-            { id: "m1w4", label: "Webots Simulation", routine: "Spawn a robot in Webots and control it via ROS 2. Master the bridge between code and physics.", links: [{name: "Video: Webots + ROS 2 Bridge", url: "https://www.youtube.com/watch?v=E6vUvO_K0K8"}] }
+        { id: "m1", title: { es: "Configuración y primer robot", en: "Setup & First Robot" }, weeks: [
+            { id: "m1w1",
+              label: { es: "Entorno de desarrollo", en: "Dev Environment" },
+              routine: { es: "Instala Ubuntu 24.04 (VirtualBox o arranque dual), VS Code y Cursor AI. Familiarízate con la terminal de Linux.", en: "Install Ubuntu 24.04 (VirtualBox or Dual Boot), VS Code, and Cursor AI. Get comfortable with the Linux terminal." },
+              links: [{ name: { es: "Video: Instalar Ubuntu 24.04", en: "Video: Ubuntu 24.04 Setup" }, url: "https://www.youtube.com/watch?v=Q-6pat1VSmE" }] },
+            { id: "m1w2",
+              label: { es: "Python para robótica", en: "Python for Robotics" },
+              routine: { es: "Escribe scripts para datos de sensores y control de servos. Enfócate en usar IA para depurar tus primeros errores de Python.", en: "Write scripts for sensor data and servo control. Focus on using AI to debug your first Python errors." },
+              links: [{ name: { es: "Video: Python para robótica 2026", en: "Video: Python for Robotics 2026" }, url: "https://www.youtube.com/watch?v=De1y6heyLR4" }] },
+            { id: "m1w3",
+              label: { es: "ROS 2 — Primer nodo", en: "ROS 2 — First Node" },
+              routine: { es: "Instala ROS 2 Jazzy. Ejecuta turtlesim y escribe tu primer nodo publicador/suscriptor.", en: "Install ROS 2 Jazzy. Run turtlesim and write your first publisher/subscriber node." },
+              links: [{ name: { es: "Video: Fundamentos de ROS 2", en: "Video: ROS 2 Basics Explained" }, url: "https://www.youtube.com/watch?v=0_3V4_LpM_U" }] },
+            { id: "m1w4",
+              label: { es: "Simulación en Webots", en: "Webots Simulation" },
+              routine: { es: "Coloca un robot en Webots y contrólalo con ROS 2. Domina el puente entre el código y la física.", en: "Spawn a robot in Webots and control it via ROS 2. Master the bridge between code and physics." },
+              links: [{ name: { es: "Video: Puente Webots + ROS 2", en: "Video: Webots + ROS 2 Bridge" }, url: "https://www.youtube.com/watch?v=E6vUvO_K0K8" }] }
         ]},
-        { id: "m2", title: "Navigation & Sensing", weeks: [
-            { id: "m2w1", label: "Lidar & TF2", routine: "Visualize Lidar in RViz2 and understand TF2 transforms (the math of where parts are).", links: [{name: "Video: Understanding TF2", url: "https://www.youtube.com/watch?v=Qy7S9fS-6rM"}] },
-            { id: "m2w2", label: "Nav2 Stack", routine: "Get a robot to navigate autonomously from A to B using a map and path planning.", links: [{name: "Video: Nav2 Guide", url: "https://www.youtube.com/watch?v=jW_6L6p8U_E"}] },
-            { id: "m2w3", label: "SLAM with Toolbox", routine: "Build a map of an unknown environment in real-time while moving the robot.", links: [{name: "Reading: SLAM Toolbox Guide", url: "https://github.com/SteveMacenski/slam_toolbox"}] },
-            { id: "m2w4", label: "Behavior Trees", routine: "Use trees to give your robot logic (e.g., if battery low, go to charger).", links: [{name: "Video: Behavior Trees in ROS", url: "https://www.youtube.com/watch?v=4pP5v4lP2S8"}] }
+        { id: "m2", title: { es: "Navegación y percepción", en: "Navigation & Sensing" }, weeks: [
+            { id: "m2w1",
+              label: { es: "Lidar y TF2", en: "Lidar & TF2" },
+              routine: { es: "Visualiza el Lidar en RViz2 y entiende las transformaciones TF2 (las matemáticas de dónde está cada pieza).", en: "Visualize Lidar in RViz2 and understand TF2 transforms (the math of where parts are)." },
+              links: [{ name: { es: "Video: Entendiendo TF2", en: "Video: Understanding TF2" }, url: "https://www.youtube.com/watch?v=Qy7S9fS-6rM" }] },
+            { id: "m2w2",
+              label: { es: "Stack Nav2", en: "Nav2 Stack" },
+              routine: { es: "Haz que un robot navegue de forma autónoma de A a B usando un mapa y planificación de rutas.", en: "Get a robot to navigate autonomously from A to B using a map and path planning." },
+              links: [{ name: { es: "Video: Guía de Nav2", en: "Video: Nav2 Guide" }, url: "https://www.youtube.com/watch?v=jW_6L6p8U_E" }] },
+            { id: "m2w3",
+              label: { es: "SLAM con Toolbox", en: "SLAM with Toolbox" },
+              routine: { es: "Construye un mapa de un entorno desconocido en tiempo real mientras mueves el robot.", en: "Build a map of an unknown environment in real-time while moving the robot." },
+              links: [{ name: { es: "Lectura: Guía de SLAM Toolbox", en: "Reading: SLAM Toolbox Guide" }, url: "https://github.com/SteveMacenski/slam_toolbox" }] },
+            { id: "m2w4",
+              label: { es: "Árboles de comportamiento", en: "Behavior Trees" },
+              routine: { es: "Usa árboles para darle lógica a tu robot (por ejemplo: si la batería está baja, ir al cargador).", en: "Use trees to give your robot logic (e.g., if battery low, go to charger)." },
+              links: [{ name: { es: "Video: Árboles de comportamiento en ROS", en: "Video: Behavior Trees in ROS" }, url: "https://www.youtube.com/watch?v=4pP5v4lP2S8" }] }
         ]},
-        { id: "m3", title: "Computer Vision + AI", weeks: [
-            { id: "m3w1", label: "Camera & Streams", routine: "Connect a camera feed to ROS 2 and process raw image data in Python.", links: [{name: "Video: OpenCV + ROS 2", url: "https://www.youtube.com/watch?v=7pG6I6yC8S0"}] },
-            { id: "m3w2", label: "YOLOv8 Detection", routine: "Run YOLOv8 on a live ROS 2 camera stream to detect people and objects.", links: [{name: "Video: YOLOv8 Deployment", url: "https://www.youtube.com/watch?v=S-mI_F2E6_0"}] },
-            { id: "m3w3", label: "Depth Cameras", routine: "Use 3D cameras to detect obstacles in 3D space. Process pointclouds.", links: [{name: "Reading: RealSense ROS 2", url: "https://github.com/IntelRealSense/realsense-ros"}] },
-            { id: "m3w4", label: "Vision → Action", routine: "Build a pipeline where a robot sees an object and moves toward it automatically.", links: [{name: "Video: Visual Servoing", url: "https://www.youtube.com/watch?v=R9E-1Zf0k_s"}] }
+        { id: "m3", title: { es: "Visión por computadora + IA", en: "Computer Vision + AI" }, weeks: [
+            { id: "m3w1",
+              label: { es: "Cámara y transmisión", en: "Camera & Streams" },
+              routine: { es: "Conecta una cámara a ROS 2 y procesa datos de imagen en crudo con Python.", en: "Connect a camera feed to ROS 2 and process raw image data in Python." },
+              links: [{ name: { es: "Video: OpenCV + ROS 2", en: "Video: OpenCV + ROS 2" }, url: "https://www.youtube.com/watch?v=7pG6I6yC8S0" }] },
+            { id: "m3w2",
+              label: { es: "Detección con YOLOv8", en: "YOLOv8 Detection" },
+              routine: { es: "Ejecuta YOLOv8 sobre una transmisión de cámara en vivo en ROS 2 para detectar personas y objetos.", en: "Run YOLOv8 on a live ROS 2 camera stream to detect people and objects." },
+              links: [{ name: { es: "Video: Despliegue de YOLOv8", en: "Video: YOLOv8 Deployment" }, url: "https://www.youtube.com/watch?v=S-mI_F2E6_0" }] },
+            { id: "m3w3",
+              label: { es: "Cámaras de profundidad", en: "Depth Cameras" },
+              routine: { es: "Usa cámaras 3D para detectar obstáculos en el espacio. Procesa nubes de puntos.", en: "Use 3D cameras to detect obstacles in 3D space. Process pointclouds." },
+              links: [{ name: { es: "Lectura: RealSense ROS 2", en: "Reading: RealSense ROS 2" }, url: "https://github.com/IntelRealSense/realsense-ros" }] },
+            { id: "m3w4",
+              label: { es: "Visión → Acción", en: "Vision → Action" },
+              routine: { es: "Arma una tubería donde el robot ve un objeto y se mueve hacia él automáticamente.", en: "Build a pipeline where a robot sees an object and moves toward it automatically." },
+              links: [{ name: { es: "Video: Servo-visual", en: "Video: Visual Servoing" }, url: "https://www.youtube.com/watch?v=R9E-1Zf0k_s" }] }
         ]},
-        { id: "m4", title: "Manipulation & Arms", weeks: [
-            { id: "m4w1", label: "MoveIt 2 Basics", routine: "Set up MoveIt 2 with a simulated robot arm. Plan collision-free paths.", links: [{name: "Video: MoveIt 2 Intro", url: "https://www.youtube.com/watch?v=P69R8ZzW-Zc"}] },
-            { id: "m4w2", label: "Grasp Planning", routine: "Teach an arm how to pick up objects based on their shape.", links: [{name: "Tutorial: Pick and Place", url: "https://moveit.picknik.ai/main/doc/examples/pick_and_place/pick_and_place_tutorial.html"}] },
-            { id: "m4w3", label: "ROS 2 Actions", routine: "Program long-term goals with feedback (like 'move arm 90 degrees' with updates).", links: [{name: "Video: Actions in ROS 2", url: "https://www.youtube.com/watch?v=680D9RzY6_o"}] },
-            { id: "m4w4", label: "Arm + Vision", routine: "Integrate YOLO detections to guide an arm to grab a specific object.", links: [{name: "Project: Smart Sorting Arm", url: "https://github.com/topics/moveit2"}] }
+        { id: "m4", title: { es: "Manipulación y brazos", en: "Manipulation & Arms" }, weeks: [
+            { id: "m4w1",
+              label: { es: "Fundamentos de MoveIt 2", en: "MoveIt 2 Basics" },
+              routine: { es: "Configura MoveIt 2 con un brazo robótico simulado. Planifica rutas libres de colisiones.", en: "Set up MoveIt 2 with a simulated robot arm. Plan collision-free paths." },
+              links: [{ name: { es: "Video: Introducción a MoveIt 2", en: "Video: MoveIt 2 Intro" }, url: "https://www.youtube.com/watch?v=P69R8ZzW-Zc" }] },
+            { id: "m4w2",
+              label: { es: "Planificación de agarre", en: "Grasp Planning" },
+              routine: { es: "Enseña a un brazo a levantar objetos según su forma.", en: "Teach an arm how to pick up objects based on their shape." },
+              links: [{ name: { es: "Tutorial: Pick and place", en: "Tutorial: Pick and Place" }, url: "https://moveit.picknik.ai/main/doc/examples/pick_and_place/pick_and_place_tutorial.html" }] },
+            { id: "m4w3",
+              label: { es: "Acciones en ROS 2", en: "ROS 2 Actions" },
+              routine: { es: "Programa objetivos de largo plazo con retroalimentación (como «mover el brazo 90 grados» con actualizaciones).", en: "Program long-term goals with feedback (like 'move arm 90 degrees' with updates)." },
+              links: [{ name: { es: "Video: Acciones en ROS 2", en: "Video: Actions in ROS 2" }, url: "https://www.youtube.com/watch?v=680D9RzY6_o" }] },
+            { id: "m4w4",
+              label: { es: "Brazo + visión", en: "Arm + Vision" },
+              routine: { es: "Integra las detecciones de YOLO para guiar el brazo hacia un objeto específico.", en: "Integrate YOLO detections to guide an arm to grab a specific object." },
+              links: [{ name: { es: "Proyecto: Brazo clasificador inteligente", en: "Project: Smart Sorting Arm" }, url: "https://github.com/topics/moveit2" }] }
         ]},
-        { id: "m5", title: "AI Agents & Deployment", weeks: [
-            { id: "m5w1", label: "LLM Integration", routine: "Use an LLM (Claude/GPT) as a high-level planner for your ROS nodes.", links: [{name: "Video: LLM Robotics", url: "https://www.youtube.com/watch?v=rXjE8Zl0m68"}] },
-            { id: "m5w2", label: "Voice Controls", routine: "Use Whisper for voice-to-text to give your robot commands like 'Come here'.", links: [{name: "Tutorial: OpenAI Whisper", url: "https://github.com/openai/whisper"}] },
-            { id: "m5w3", label: "Edge Hardware", routine: "Deploy your code to an NVIDIA Jetson Orin. Optimize for real-time speed.", links: [{name: "Video: Jetson Setup", url: "https://www.youtube.com/watch?v=v79pG48B89k"}] },
-            { id: "m5w4", label: "Binam Portfolio", routine: "Record a video of your simulated robot performing a task. Document your Binam startup tech.", links: [{name: "Guide: Tech Portfolios", url: "https://github.com"}] }
+        { id: "m5", title: { es: "Agentes de IA y despliegue", en: "AI Agents & Deployment" }, weeks: [
+            { id: "m5w1",
+              label: { es: "Integración de LLM", en: "LLM Integration" },
+              routine: { es: "Usa un LLM (Claude/GPT) como planificador de alto nivel para tus nodos de ROS.", en: "Use an LLM (Claude/GPT) as a high-level planner for your ROS nodes." },
+              links: [{ name: { es: "Video: LLM en robótica", en: "Video: LLM Robotics" }, url: "https://www.youtube.com/watch?v=rXjE8Zl0m68" }] },
+            { id: "m5w2",
+              label: { es: "Control por voz", en: "Voice Controls" },
+              routine: { es: "Usa Whisper para convertir voz en texto y darle órdenes a tu robot como «ven aquí».", en: "Use Whisper for voice-to-text to give your robot commands like 'Come here'." },
+              links: [{ name: { es: "Tutorial: OpenAI Whisper", en: "Tutorial: OpenAI Whisper" }, url: "https://github.com/openai/whisper" }] },
+            { id: "m5w3",
+              label: { es: "Hardware en el borde", en: "Edge Hardware" },
+              routine: { es: "Despliega tu código en una NVIDIA Jetson Orin. Optimiza para velocidad en tiempo real.", en: "Deploy your code to an NVIDIA Jetson Orin. Optimize for real-time speed." },
+              links: [{ name: { es: "Video: Configurar la Jetson", en: "Video: Jetson Setup" }, url: "https://www.youtube.com/watch?v=v79pG48B89k" }] },
+            { id: "m5w4",
+              label: { es: "Portafolio Binam", en: "Binam Portfolio" },
+              routine: { es: "Graba un video de tu robot simulado ejecutando una tarea. Documenta la tecnología de tu startup Binam.", en: "Record a video of your simulated robot performing a task. Document your Binam startup tech." },
+              links: [{ name: { es: "Guía: Portafolios técnicos", en: "Guide: Tech Portfolios" }, url: "https://github.com" }] }
         ]}
     ];
 
+    const TOTAL = curriculum.reduce((n, m) => n + m.weeks.length, 0);
     let checked = JSON.parse(localStorage.getItem('binam_v2')) || {};
+    let lang = localStorage.getItem('binam_lang') || 'es';
     let currentMonth = 'm1';
 
-    function save() { localStorage.setItem('binam_v2', JSON.stringify(checked)); updateProgress(); }
-    function updateProgress() { const total = 20; const done = Object.values(checked).filter(Boolean).length; document.getElementById('progressPct').innerText = Math.round((done / total) * 100) + '%'; }
-    function switchMonth(id) { 
-        currentMonth = id; 
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.innerText.toLowerCase().includes(id.replace('m', ''))));
-        render(); 
-    }
+    const t = (field) => field[lang] || field.es;
+
+    function save() { localStorage.setItem('binam_v2', JSON.stringify(checked)); }
     function toggle(id) { checked[id] = !checked[id]; save(); render(); }
+    function switchMonth(id) { currentMonth = id; render(); }
+
+    function setLang(next) {
+        lang = next;
+        localStorage.setItem('binam_lang', lang);
+        document.documentElement.lang = lang;
+        render();
+    }
+
+    function updateProgress() {
+        const done = Object.values(checked).filter(Boolean).length;
+        document.getElementById('progressPct').innerText = Math.round((done / TOTAL) * 100) + '%';
+        document.getElementById('pctLabel').innerText = t(ui.mastery);
+    }
+
+    function renderChrome() {
+        document.getElementById('eyebrow').innerText = t(ui.eyebrow);
+        document.getElementById('pageTitle').innerHTML = t(ui.title);
+        document.querySelectorAll('#langSwitch button').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        const bar = document.getElementById('tabBar');
+        bar.innerHTML = curriculum.map((m, i) =>
+            `<button type="button" class="tab-btn ${m.id === currentMonth ? 'active' : ''}" data-month="${m.id}">${t(ui.month)} ${i + 1}</button>`
+        ).join('');
+    }
+
     function render() {
+        renderChrome();
         const month = curriculum.find(m => m.id === currentMonth);
-        const card = document.getElementById('contentCard');
-        let html = `<h2 style="margin-top:0; font-family:'Lora', serif; font-size:1.5rem; color:#8b7355;">${month.title}</h2>`;
+        let html = `<h2 style="margin-top:0; font-family:'Lora', serif; font-size:1.5rem; color:var(--accent);">${t(month.title)}</h2>`;
         month.weeks.forEach((w, i) => {
             const isDone = !!checked[w.id];
             html += `<div class="week-item">
-                <input type="checkbox" ${isDone ? 'checked' : ''} onclick="toggle('${w.id}')">
+                <input type="checkbox" ${isDone ? 'checked' : ''} data-week="${w.id}">
                 <div class="content">
-                    <div class="label ${isDone ? 'done-text' : ''}">Week ${i+1} — ${w.label}</div>
-                    <div class="routine">${w.routine}</div>
-                    <div class="links">${w.links.map(lk => `<a href="${lk.url}" target="_blank">${lk.name} ↗</a>`).join('')}</div>
+                    <div class="label ${isDone ? 'done-text' : ''}">${t(ui.week)} ${i + 1} — ${t(w.label)}</div>
+                    <div class="routine">${t(w.routine)}</div>
+                    <div class="links">${w.links.map(lk => `<a href="${lk.url}" target="_blank" rel="noopener">${t(lk.name)} ↗</a>`).join('')}</div>
                 </div>
             </div>`;
         });
-        card.innerHTML = html;
+        document.getElementById('contentCard').innerHTML = html;
         updateProgress();
     }
+
+    document.getElementById('langSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-lang]');
+        if (btn) setLang(btn.dataset.lang);
+    });
+    document.getElementById('tabBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-month]');
+        if (btn) switchMonth(btn.dataset.month);
+    });
+    document.getElementById('contentCard').addEventListener('change', (e) => {
+        if (e.target.dataset.week) toggle(e.target.dataset.week);
+    });
+
+    document.documentElement.lang = lang;
     render();
 </script>
 </body>
